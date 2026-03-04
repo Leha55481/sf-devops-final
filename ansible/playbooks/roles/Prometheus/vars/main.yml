@@ -1,0 +1,39 @@
+---
+# vars file for prometheus
+prometheus_version: 2.53.0
+alertmanager_version: 0.25.0
+node_exporter: 1.8.1
+
+prometheus_user: prometheus
+alertmanager_user: alertmanager
+node_exporter_user: node_exporter
+prometheus_dest_dir: /etc/prometheus
+prometheus_data_dir: /var/lib/prometheus
+alertmanager_dest_dir: /etc/alertmanager
+alertmanager_data_dir: /var/lib/alertmanager
+service_dest_dir: /etc/systemd/system
+prometheus_download_dir: /tmp/prometheus-{{ prometheus_version }}.linux-amd64
+node_exporter_download_dir: /tmp/node_exporter-{{ node_exporter }}.linux-amd64
+prometheus_download_url: https://github.com/prometheus/prometheus/releases/download/v{{ prometheus_version }}/prometheus-{{ prometheus_version }}.linux-amd64.tar.gz
+#prometheus_download_url: https://github.com/prometheus/prometheus/releases/download/v2.48.0/prometheus-2.48.0.linux-amd64.tar.gz
+node_exporter_download_url: https://github.com/prometheus/node_exporter/releases/download/v{{ node_exporter }}/node_exporter-{{ node_exporter }}.linux-amd64.tar.gz
+# vars file for prometheus
+#
+value: "{{ '{{ $value }}' }}"
+labels: "{{ '{{ $labels }}' }}"
+labels_pod: "{{ '{{ $labels.pod }}' }}"
+label_instance: "{{ '{{ $labels.instance }}' }}"
+label_job: "{{ '{{ $labels.job }}' }}"
+alert_description: "{{ label_instance }} of job {{ label_job }} has been down"
+labels_cluster_name: "{{ '{{ $labels.cluster_name }}' }}"
+labels_application_name: "{{ '{{ $labels.application_name }}' }}"
+labels_datname: "{{ '{{ $labels.datname }}' }}"
+labels_relname: "{{ '{{ $labels.relname }}' }}"
+labels_ds_id: "{{ '{{ $labels.ds_id }}' }}"
+
+alert1: "{{ '{{ .GroupLabels.alertname }}' }}"
+alert2: "{{ '{{ .CommonLabels.severity }}' }}"
+alert3: "{{ '{{ range .Alerts }}' }}"
+alert4: "{{ '{{ .Annotations.summary }}' }}"
+alert5: "{{ '{{ end }}' }}"
+alert6: "{{ '{{ test }}' }}"

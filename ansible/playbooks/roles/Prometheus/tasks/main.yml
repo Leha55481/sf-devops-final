@@ -1,0 +1,11 @@
+---
+# tasks file for Prometheuss
+
+- name: Install Prometheus
+  include_tasks: tasks/install_prometheus.yml
+
+- name: Install Alertmanager
+  include_tasks: tasks/install_alertmanager.yml
+
+- name: Install YandexCloud
+  include_tasks: tasks/install_yc.yml

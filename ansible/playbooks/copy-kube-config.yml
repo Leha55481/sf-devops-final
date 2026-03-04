@@ -1,0 +1,47 @@
+---
+- name: Config kubernetes yandex cloud
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: create .kube directory
+      file:
+        path: .kube/
+        state: directory
+      become: true
+
+    - name: Copy .kube/config
+      copy:
+        src: /home/{{ ansible_user }}/.kube/config
+        dest: /home/{{ ansible_user }}/.kube/config
+        owner: "{{ ansible_user }}"
+        mode: "0644"
+      become: true
+
+    - name: create .config/yandex-cloud directory
+      file:
+        path: .config/yandex-cloud
+        state: directory
+      become: true
+
+    - name: Copy yandex CLI .config/yandex-cloud
+      copy:
+        src: /home/{{ ansible_user }}/.config/yandex-cloud/
+        dest: /home/{{ ansible_user }}/.config/yandex-cloud/
+        owner: "{{ ansible_user }}"
+        mode: "0644"
+      become: true
+
+    # - name: create yandex-cloud/bin directory
+    #   file:
+    #     path: yandex-cloud/bin
+    #     state: directory
+    #   become: true
+
+    # - name: Copy yandex-cloud/bin
+    #   copy:
+    #     src: //home/{{ ansible_user }}/yandex-cloud/bin/
+    #     dest: /home/{{ ansible_user }}/yandex-cloud/bin/
+    #     owner: "{{ ansible_user }}"
+    #     mode: "0644"
+    #   become: true

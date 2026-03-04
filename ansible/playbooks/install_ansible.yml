@@ -1,0 +1,19 @@
+---
+- name: Install Ansible
+  hosts: srv
+  become: yes
+  tasks:
+    - name: Update package cache
+      apt:
+        update_cache: yes
+        upgrade: dist
+
+    - name: Install ansible
+      apt:
+        name: ansible
+        state: present
+    
+    - name: Install ansible-lint
+      apt:
+        name: ansible-lint
+        state: present

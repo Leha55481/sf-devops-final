@@ -1,0 +1,9 @@
+---
+- name: Download the latest YC CLI release
+  shell: |
+    curl --output /home/ubuntu/ https://storage.yandexcloud.net/yandexcloud-yc/install.sh | bash -s -- -a
+
+- name: Source a file and run my command foo
+  shell:
+    executable: /bin/bash
+    cmd: "source '/home/ubuntu/.bashrc'"

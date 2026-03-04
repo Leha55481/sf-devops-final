@@ -1,0 +1,20 @@
+images:
+  repository: postgres:13-alpine
+  # Overrides the image tag whose default is the chart appVersion.#
+  tag: ""
+
+myapp:
+  create: true
+  name: myapp
+  checkFrontendInitContainer: true
+
+database:
+  app: postgres
+  name: tutorial-dev
+  user: vinhle
+  password: password
+  image: postgres:13-alpine
+  port: 5432
+
+prometheus-node-exporter:
+  enabled: true

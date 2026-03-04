@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.database.app }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.database.app }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.database.app }}
+    spec:
+      containers:
+        - name: {{ .Values.database.app }}
+          image: {{ .Values.database.image }}
+          imagePullPolicy: "IfNotPresent"
+          ports:
+            - containerPort: {{ .Values.database.port }}
+              name: dbport
+          envFrom:
+            - configMapRef:
+                name: {{ .Values.database.app }}-config
+          volumeMounts:
+            - name: {{ .Values.database.name }}
+              mountPath: /var/lib/postgres/data
+              subPath: {{ .Values.database.app }}
+      volumes:
+        - name: {{ .Values.database.name }}
+          persistentVolumeClaim:
+            claimName: {{ .Values.database.app }}-pv-claim
+
